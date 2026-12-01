@@ -82,7 +82,7 @@ const nextConfig = {
           {
             key: "Permissions-Policy",
             value:
-              "geolocation=(self), camera=(self), clipboard-read=(self), clipboard-write=(self), web-share=(self), fullscreen=(self), autoplay=(self)",
+              "geolocation=(self), camera=(self), clipboard-read=(self), clipboard-write=(self), web-share=(self \"https://www.youtube-nocookie.com\"), fullscreen=(self \"https://www.youtube-nocookie.com\"), autoplay=(self \"https://www.youtube-nocookie.com\")",
           },
         ],
       },

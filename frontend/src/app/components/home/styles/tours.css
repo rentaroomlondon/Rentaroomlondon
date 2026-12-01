@@ -82,10 +82,6 @@
       height:56px !important;
       top:34% !important;
     }
-    .rrl-home .tour-main > span {
-      top:14px !important;
-      left:16px !important;
-    }
     .rrl-home #tours > div:last-child > div:last-child {
       gap:6px !important;
     }
@@ -106,19 +102,34 @@
 .rrl-home .tour-main__poster {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* The tours are vertical videos, so the frame grows while one is playing. */
+.rrl-home .tour-main--playing {
+  min-height: min(680px, 85vh);
+  background: #000000;
+}
+.rrl-home .tour-main__player {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+@media (max-width: 700px) {
+  .rrl-home .tour-main--playing {
+    flex-basis: 100%;
+    aspect-ratio: 9 / 16;
+    max-height: 80vh;
+    min-height: 0;
+  }
 }
 .rrl-home .tour-main__shade {
   position: absolute;
   inset: 0;
   background: linear-gradient(180deg, rgba(10, 21, 48, 0) 45%, rgba(10, 21, 48, .85) 100%);
-}
-.rrl-home .tour-main__placeholder {
-  position: absolute;
-  top: 22px;
-  left: 22px;
-  color: #B7C2D9;
-  font-size: 12px;
-  font-weight: 600;
 }
 .rrl-home .tour-main__play {
   position: absolute;
@@ -195,11 +206,20 @@
   width: 112px;
   height: 80px;
   border-radius: 14px;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
+.rrl-home .tour-thumb__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 .rrl-home .tour-thumb__play {
+  position: relative;
   width: 34px;
   height: 34px;
   border-radius: 999px;

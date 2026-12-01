@@ -1,5 +1,13 @@
+// `videoId` is the YouTube id (youtu.be/<id> or youtube.com/shorts/<id>).
 export const TOURS = [
-  { title: "Rent a Room in London", body: "A quick walk-through of one of our London rooms." },
-  { title: "Cheap Rooms for Students", body: "Affordable, bills-included rooms close to universities." },
-  { title: "Furnished Rooms Showcase", body: "See the furniture and finish you can expect when you move in." },
+  {
+    videoId: "UiBj0L2TonU",
+    title: "Room Tour in Cricklewood, NW2",
+    body: "Look around a room to rent in Cricklewood, North West London, with bills included.",
+  },
+  {
+    videoId: "gkJthNrmaRg",
+    title: "Student Accommodation in London",
+    body: "A quick tour of our furnished student accommodation with bills included.",
+  },
 ];
