@@ -29,7 +29,7 @@ export const metadata = {
 async function getBlogs() {
   try {
     const res = await fetch(`${API_URL}/blogs`, {
-      cache: "no-store", // Ensures fresh data on every request
+      next: { revalidate: 3600 }, // Cache for 1 hour to save server CPU
     });
     if (!res.ok) throw new Error("Failed to fetch blogs");
     const data = await res.json();

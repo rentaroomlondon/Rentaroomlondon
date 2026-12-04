@@ -2,13 +2,19 @@ import { notFound } from "next/navigation";
 import Client from "./client";
 import ListingSchema from "./component/ListingSchema";
 
+// Cache each listing page after its first visit (ISR) instead of rendering it on every request
+export const revalidate = 600;
+export async function generateStaticParams() {
+  return [];
+}
+
 // 🔥 Fetch Listing (ISR for SEO + performance)
 const getListing = async (slug) => {
   try {
     const res = await fetch(
       `${process.env.NEXT_PUBLIC_API_URL}/listings/${slug}`,
       {
-        next: { revalidate: 60 }, // ✅ BEST PRACTICE
+        next: { revalidate: 600 }, // Refresh at most every 10 minutes
       }
     );
 

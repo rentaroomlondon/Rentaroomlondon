@@ -1,14 +1,14 @@
 import { getDirectoryAreaPages, getDirectorySeoPages } from "./rent-room-london-uk/directory-route";
 
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
+// Rebuild the sitemap at most once an hour instead of on every crawler hit
+export const revalidate = 3600;
 
 export default async function sitemap() {
   const baseUrl = "https://rentaroomlondon.co.uk";
 
   try {
     const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/listings`, {
-      cache: "no-store",
+      next: { revalidate: 3600 },
     });
 
     const data = await res.json();
@@ -32,7 +32,7 @@ export default async function sitemap() {
     let blogUrls = [];
     try {
       const blogRes = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/blogs`, {
-        cache: "no-store",
+        next: { revalidate: 3600 },
       });
       const blogData = await blogRes.json();
       const blogs = blogData.blogs || blogData.data || [];

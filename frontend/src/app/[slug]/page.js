@@ -8,10 +8,16 @@ import ContactForm from "@/app/Shared/ContactForm";
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 const SITE_URL = "https://rentaroomlondon.co.uk";
 
+// Cache each blog post after its first visit (ISR) instead of rendering it on every request
+export const revalidate = 3600;
+export async function generateStaticParams() {
+  return [];
+}
+
 // ================= FETCH SINGLE BLOG =================
 async function getBlogDetail(slug) {
   try {
-    const res = await fetch(`${API_URL}/blogs/${slug}`, { cache: "no-store" });
+    const res = await fetch(`${API_URL}/blogs/${slug}`, { next: { revalidate: 3600 } });
     if (!res.ok) return null;
     const data = await res.json();
     return data?.blog || data?.data || data || null;
