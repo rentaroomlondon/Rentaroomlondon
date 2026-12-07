@@ -12,7 +12,9 @@ const PropertiesSection = () => {
     const fetchRooms = async () => {
       try {
         const response = await fetch(
-          `${process.env.NEXT_PUBLIC_API_URL}/listings/search?search=Plumstead`
+          // Search by postcode district: listings store "SE18 2BA" etc. but
+          // their address/title rarely contains the word "Plumstead".
+          `${process.env.NEXT_PUBLIC_API_URL}/listings/search?search=SE18`
         );
 
         const data = await response.json();
