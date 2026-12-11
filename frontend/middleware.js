@@ -199,10 +199,15 @@ const goneUrls = new Set([
     "/teamviewer-premium-portable-keygen-patch-stable-tested"
     ]);
 
+// Old hacked-WordPress spam URLs: catch whole families instead of one-by-one,
+// so they never reach the [slug] page render (which costs CPU + a backend call).
+const gonePrefixes = /^\/(property-type|property-city|property-feature|property|category|tag|author|page|blog\/page)(\/|$)/;
+const spamWords = /(crack|keygen|serial-key|license-key|product-key|activator|kmspico|portable-(exe|tool|only|for-pc|keygen|license|product|serial|activator|crack))/;
+
 export function middleware(request) {
   const pathname = request.nextUrl.pathname;
 
-  if (goneUrls.has(pathname)) {
+  if (goneUrls.has(pathname) || gonePrefixes.test(pathname) || spamWords.test(pathname)) {
     return new NextResponse("Gone", {
       status: 410,
       headers: {
@@ -215,5 +220,8 @@ export function middleware(request) {
 }
 
 export const config = {
-  matcher: "/:path*",
+  // Skip static assets, images and metadata files so middleware doesn't run on every chunk/image
+  matcher: [
+    "/((?!_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml|.*\\.(?:png|jpg|jpeg|gif|webp|avif|svg|ico|css|js|woff2?|ttf|mp4|txt|xml)$).*)",
+  ],
 };

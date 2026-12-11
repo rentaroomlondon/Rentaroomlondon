@@ -59,7 +59,7 @@ export function toHomeRoom(listing) {
 export async function getHomeRooms(limit = 8) {
   if (!API_URL) return [];
   try {
-    const res = await fetch(`${API_URL}/listings/search`, { next: { revalidate: 300 } });
+    const res = await fetch(`${API_URL}/listings/search`, { next: { revalidate: 18000 } });
     if (!res.ok) return [];
     const { listings = [] } = await res.json();
     return listings
