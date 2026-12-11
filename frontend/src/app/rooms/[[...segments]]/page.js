@@ -2,9 +2,15 @@ import { Suspense } from "react";
 import RoomDirectory from "@/app/rent-room-london-uk/room-directory";
 import { directoryMetadata, getDirectoryLocation } from "@/app/rent-room-london-uk/directory-route";
 
-export async function generateMetadata({ params, searchParams }) {
-  const [{ segments = [] }, query = {}] = await Promise.all([params, searchParams]);
-  return directoryMetadata(getDirectoryLocation(segments, true), query);
+// Cache (ISR) instead of rendering on every request; see rent-room-london-uk/[...segments]
+export const revalidate = 18000;
+export async function generateStaticParams() {
+  return [];
+}
+
+export async function generateMetadata({ params }) {
+  const { segments = [] } = await params;
+  return directoryMetadata(getDirectoryLocation(segments, true));
 }
 
 export default async function LegacyRoomsDirectoryPage({ params }) {

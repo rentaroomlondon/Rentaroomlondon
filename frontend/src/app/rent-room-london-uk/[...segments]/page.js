@@ -4,8 +4,16 @@ import RoomDirectory from "../room-directory";
 import { areaSlug } from "../directory-areas";
 import { directoryMetadata, getDirectoryLocation, resolvePostcodeAreaNames } from "../directory-route";
 
-export async function generateMetadata({ params, searchParams }) {
-  const [{ segments }, query = {}] = await Promise.all([params, searchParams]);
+// Cache each area page (ISR, refresh every 5 hours) instead of rendering it on every request.
+// Reading searchParams here would force dynamic rendering, so ?filter= is handled
+// client-side only and filtered URLs canonicalise to the clean area page.
+export const revalidate = 18000;
+export async function generateStaticParams() {
+  return [];
+}
+
+export async function generateMetadata({ params }) {
+  const { segments } = await params;
   const route = getDirectoryLocation(segments, true);
   const postcode = route.areaPostcodePage ? route.location : "";
   const fallbackAreaName = route.label.endsWith(", London")
@@ -25,7 +33,7 @@ export async function generateMetadata({ params, searchParams }) {
       }
     : route;
   return {
-    ...directoryMetadata(resolvedRoute, query),
+    ...directoryMetadata(resolvedRoute),
     robots: route.areaPostcodePage
       ? { index: true, follow: true }
       : { index: false, follow: false },
