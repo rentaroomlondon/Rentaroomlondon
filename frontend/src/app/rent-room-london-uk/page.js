@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import RoomDirectory from "./room-directory";
+import LeadPopup from "../find-a-room/components/LeadPopup";
 
 export const metadata = {
   title: "Rooms to Rent in London | Browse by Area and Room Type",
@@ -9,5 +10,10 @@ export const metadata = {
 };
 
 export default function RoomsToRentPage() {
-  return <Suspense fallback={<main style={{ minHeight: "70vh" }} />}><RoomDirectory initialCity="London" /></Suspense>;
+  return (
+    <>
+      <Suspense fallback={<main style={{ minHeight: "70vh" }} />}><RoomDirectory initialCity="London" /></Suspense>
+      <LeadPopup />
+    </>
+  );
 }

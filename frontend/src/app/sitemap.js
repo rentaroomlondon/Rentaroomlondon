@@ -59,11 +59,6 @@ export default async function sitemap() {
 
       // 📄 STATIC PAGES (your missing URLs)
       {
-        url: `${baseUrl}/find-a-room`,
-        lastModified: new Date(),
-        priority: 0.9,
-      },
-      {
         url: `${baseUrl}/how-it-works`,
         lastModified: new Date(),
         priority: 0.8,

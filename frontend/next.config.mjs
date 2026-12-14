@@ -54,6 +54,11 @@ const nextConfig = {
         source: "/east-ham-e6-properties-rent-bills-included",
         destination: "/room-rent-east-ham-e6-rent-bills-included", // 👈 change if your new slug is different
         permanent: true, // ✅ 301
+      },
+      {
+        source: "/find-a-room",
+        destination: "/rent-room-london-uk",
+        permanent: true, // ✅ 301
       }
     ];
   },
