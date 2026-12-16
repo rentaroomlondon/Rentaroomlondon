@@ -8,6 +8,7 @@ import Link from "next/link";
 import PropertyCard from "@/app/Shared/PropertyCard";
 import PropertyCardSkeleton from "@/app/Shared/PropertyCardSkeleton";
 import { areaNameForPostcode, areaSlug, postcodeAliases, postcodeByArea, postcodeDistrictFromValue, postcodesForArea } from "./directory-areas";
+import { getLocationSeo } from "./location-seo";
 import "./room-directory.css";
 
 const roomFilters = ["Single", "Double", "Ensuite", "Ensuite Double", "Studio"];
@@ -330,12 +331,13 @@ export default function RoomDirectory({ initialLocation = "", initialCity = "", 
   const isRegion = initialCity.toLowerCase() === "london" && areaGroups.some((group) => group.title === displayArea);
   const areaLabel = displayArea === "All UK" ? "the UK" : displayArea === initialCity || displayArea === "London" || isRegion ? displayArea : `${displayArea}, ${initialCity || "London"}`;
   const filterHeading = { Single: `Single Rooms to Rent in ${areaLabel}`, Double: `Double Rooms to Rent in ${areaLabel}`, Ensuite: `Ensuite Rooms to Rent in ${areaLabel}`, "Ensuite Double": `Ensuite Double Rooms to Rent in ${areaLabel}`, Studio: `Studio Rooms to Rent in ${areaLabel}` };
-  const roomTitleCase = seoPage?.title || (displayArea === "All UK" && !selected
+  const locationSeo = !seoPage && !selected && areaLabel === `${displayArea}, London` ? getLocationSeo(displayArea) : null;
+  const roomTitleCase = seoPage?.title || locationSeo?.h1 || (displayArea === "All UK" && !selected
     ? "Rooms to Rent Across the UK"
     : selected ? (filterHeading[selected] || `Rooms to Rent in ${areaLabel}`) : `Rooms to Rent in ${areaLabel}`);
   const description = seoPage?.description || areaDescriptions[displayArea] || `Browse rooms to rent in ${areaLabel}, with nearby areas and transport connections. Compare availability, rent and room details.`;
-  const metaTitle = `${roomTitleCase} | Rent a Room London`;
-  const metaDescription = seoPage?.description || `${description} ${selected ? `Explore ${selected.toLowerCase()} rooms and current availability.` : `Compare monthly rent, availability and room details.`}`;
+  const metaTitle = locationSeo?.title || `${roomTitleCase} | Rent a Room London`;
+  const metaDescription = seoPage?.description || locationSeo?.description || `${description} ${selected ? `Explore ${selected.toLowerCase()} rooms and current availability.` : `Compare monthly rent, availability and room details.`}`;
   const rentPrices = areaRooms.map(priceOf).filter((price) => price > 0);
   const averageRent = rentPrices.length ? Math.round(rentPrices.reduce((sum, price) => sum + price, 0) / rentPrices.length) : 0;
   const lowestRent = rentPrices.length ? Math.min(...rentPrices) : 0;

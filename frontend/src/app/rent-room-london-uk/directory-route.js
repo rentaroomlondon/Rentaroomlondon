@@ -1,4 +1,5 @@
 import { areaNameForPostcode, areaSlug, postcodeAliases, postcodeByArea, postcodeDistrictFromValue } from "./directory-areas";
+import { getLocationSeo } from "./location-seo";
 
 const slugify = (value) => value.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const titleCase = (value) => value.split(/[-_]/).filter(Boolean).map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join(" ");
@@ -300,6 +301,19 @@ export async function resolvePostcodeAreaNames(postcodes) {
 }
 
 export function directoryMetadata(route, searchParams = {}) {
+  const customArea = !route.seoPage && route.label?.endsWith(", London")
+    ? getLocationSeo(route.label.slice(0, -", London".length))
+    : null;
+  if (customArea && !searchParams.filter) {
+    const { title, description } = customArea;
+    return {
+      title: { absolute: title },
+      description,
+      alternates: { canonical: `https://rentaroomlondon.co.uk${route.path}` },
+      robots: { index: true, follow: true },
+    };
+  }
+
   if (route.seoPage) {
     const filter = typeof searchParams.filter === "string" ? searchParams.filter : "";
     return {
