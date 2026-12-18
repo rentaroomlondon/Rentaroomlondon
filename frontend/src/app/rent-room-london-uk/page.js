@@ -1,10 +1,13 @@
 import { Suspense } from "react";
 import RoomDirectory from "./room-directory";
 import LeadPopup from "../find-a-room/components/LeadPopup";
+import { getLocationSeo } from "./location-seo";
+
+const londonSeo = getLocationSeo("London");
 
 export const metadata = {
-  title: "Rooms to Rent in London | Browse by Area and Room Type",
-  description: "Browse rooms to rent in London by area and room type. Compare current listings, monthly rent and availability.",
+  title: { absolute: londonSeo.title },
+  description: londonSeo.description,
   alternates: { canonical: "https://rentaroomlondon.co.uk/rent-room-london-uk" },
   robots: { index: true, follow: true },
 };

@@ -331,7 +331,9 @@ export default function RoomDirectory({ initialLocation = "", initialCity = "", 
   const isRegion = initialCity.toLowerCase() === "london" && areaGroups.some((group) => group.title === displayArea);
   const areaLabel = displayArea === "All UK" ? "the UK" : displayArea === initialCity || displayArea === "London" || isRegion ? displayArea : `${displayArea}, ${initialCity || "London"}`;
   const filterHeading = { Single: `Single Rooms to Rent in ${areaLabel}`, Double: `Double Rooms to Rent in ${areaLabel}`, Ensuite: `Ensuite Rooms to Rent in ${areaLabel}`, "Ensuite Double": `Ensuite Double Rooms to Rent in ${areaLabel}`, Studio: `Studio Rooms to Rent in ${areaLabel}` };
-  const locationSeo = !seoPage && !selected && areaLabel === `${displayArea}, London` ? getLocationSeo(displayArea) : null;
+  // Area pages use their own copy; the main directory page (no location) uses the "London" copy.
+  const isMainLondonPage = !initialLocation && displayArea === "London" && initialCity.toLowerCase() === "london";
+  const locationSeo = !seoPage && !selected && (areaLabel === `${displayArea}, London` || isMainLondonPage) ? getLocationSeo(displayArea) : null;
   const roomTitleCase = seoPage?.title || locationSeo?.h1 || (displayArea === "All UK" && !selected
     ? "Rooms to Rent Across the UK"
     : selected ? (filterHeading[selected] || `Rooms to Rent in ${areaLabel}`) : `Rooms to Rent in ${areaLabel}`);
