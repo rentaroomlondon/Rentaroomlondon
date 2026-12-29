@@ -10,4 +10,9 @@ export const TOURS = [
     title: "Student Accommodation in London",
     body: "A quick tour of our furnished student accommodation with bills included.",
   },
+  {
+    videoId: "zRojU35X8Iw",
+    title: "Rooms to Rent in London",
+    body: "See rooms to rent across London, including Harrow, Hendon and East Ham.",
+  },
 ];

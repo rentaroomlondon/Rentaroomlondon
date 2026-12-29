@@ -1,5 +1,5 @@
 import { areaNameForPostcode, areaSlug, postcodeAliases, postcodeByArea, postcodeDistrictFromValue } from "./directory-areas";
-import { getLocationSeo } from "./location-seo";
+import { getLocationSeo, getRoomTypeSeo } from "./location-seo";
 
 const slugify = (value) => value.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const titleCase = (value) => value.split(/[-_]/).filter(Boolean).map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join(" ");
@@ -105,10 +105,16 @@ const locationLabel = (slug) => {
   return knownLocations[slug] || titleCase(slug);
 };
 
+// Applies the hand-written room type copy, if the page's area has any.
+const withRoomTypeSeo = (page) => {
+  const seo = getRoomTypeSeo(page.location, page.filter);
+  return seo ? { ...page, title: seo.h1, metaTitle: seo.title, metaDescription: seo.description } : page;
+};
+
 export function getDirectorySeoPage(slug) {
   const normalizedSlug = slug.toLowerCase();
   const existingPage = seoPageBySlug.get(normalizedSlug);
-  if (existingPage) return existingPage;
+  if (existingPage) return withRoomTypeSeo(existingPage);
 
   const prefix = Object.keys(roomTypeSeoPrefixes).find((candidate) => normalizedSlug.startsWith(candidate));
   if (!prefix) return null;
@@ -118,14 +124,14 @@ export function getDirectorySeoPage(slug) {
 
   const [titlePrefix, filter] = roomTypeSeoPrefixes[prefix];
   const location = locationLabel(locationSlug);
-  return {
+  return withRoomTypeSeo({
     slug: normalizedSlug,
     path: `/rent-room-london-uk/${normalizedSlug}`,
     title: `${titlePrefix} ${location}`,
     description: `Browse ${filter.toLowerCase()} rooms to rent in ${location}. Compare current room listings, monthly rent and availability, and enquire directly about a suitable room.`,
     location,
     filter,
-  };
+  });
 }
 
 export function getDirectorySeoPages() {
@@ -317,8 +323,10 @@ export function directoryMetadata(route, searchParams = {}) {
   if (route.seoPage) {
     const filter = typeof searchParams.filter === "string" ? searchParams.filter : "";
     return {
-      title: `${route.seoPage.title} | Rent a Room London`,
-      description: route.seoPage.description,
+      title: route.seoPage.metaTitle
+        ? { absolute: route.seoPage.metaTitle }
+        : `${route.seoPage.title} | Rent a Room London`,
+      description: route.seoPage.metaDescription || route.seoPage.description,
       alternates: {
         canonical: `https://rentaroomlondon.co.uk${route.path}${filter ? `?filter=${encodeURIComponent(filter)}` : ""}`,
       },

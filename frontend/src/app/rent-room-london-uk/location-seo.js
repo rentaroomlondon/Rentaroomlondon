@@ -1,4 +1,4 @@
-import { areaSlug } from "./directory-areas";
+import { areaSlug, postcodesForArea } from "./directory-areas";
 
 // Hand-written SEO copy for key location pages: [H1, title tag, meta description].
 const locationSeo = {
@@ -41,4 +41,43 @@ const locationSeoBySlug = new Map(Object.entries(locationSeo).map(([area, [h1, t
 // Returns { h1, title, description } for an area name such as "East Ham", or null.
 export function getLocationSeo(areaName) {
   return areaName ? locationSeoBySlug.get(areaSlug(areaName)) || null : null;
+}
+
+// Hand-written copy for the room type pages of an area
+// (/rent-room-london-uk/single-rooms-to-rent-in-east-ham): [H1, title tag, meta description].
+const roomTypeSeo = {
+  "East Ham": {
+    Single: ["Single Room to Rent in East Ham, London", "Single Room to Rent in Shared Accommodation, East Ham", "Affordable single rooms to rent in East Ham, London. Shared accommodation & flats near East Ham stations, ideal for students & professionals. Call today."],
+    Double: ["Double Room to Rent in East Ham, London", "Double Room to Rent in Shared House, East Ham | Bills Included", "Double rooms to rent in East Ham, London. Shared accommodation near East Ham stations, great for couples or solo renters. Enquire now."],
+    Ensuite: ["Ensuite Room to Rent in East Ham, London", "Ensuite Room to Rent in Shared House, East Ham", "Rent an ensuite room in East Ham, London with your own private bathroom. Shared accommodation near East Ham & Upton Park stations. Book a viewing today."],
+    "Ensuite Double": ["Ensuite Double Room to Rent in East Ham, London", "Ensuite Double Room to Rent in Shared House, East Ham", "Ensuite double rooms to rent in East Ham, London with a private bathroom. Shared accommodation near East Ham & Upton Park stations. Enquire today."],
+    Studio: ["Studio to Rent in East Ham, London", "Studio to Rent in Shared Accommodation, East Ham", "Studio to rent in East Ham, London, with bills included. Close to East Ham stations. Enquire or book a viewing today."],
+  },
+  Hackney: {
+    Single: ["Single Room to Rent in Hackney, London", "Single Room to Rent in Shared Accommodation, Hackney | Near Central", "Affordable single rooms to rent in Hackney, London. Shared houses & flats near Hackney Central stations, ideal for students & professionals. Enquire today."],
+    Double: ["Double Room to Rent in Hackney, London", "Double Room to Rent in Shared Accommodation, Hackney | Bills Included", "Double rooms to rent in Hackney, London. Shared accommodation near Hackney Central stations, great for couples or solo renters with bills included. Call now."],
+    Ensuite: ["Ensuite Room to Rent in Hackney, London", "Ensuite Room to Rent in Shared House, Hackney | Near Hackney Central", "Rent an ensuite room in Hackney, London with your own private bathroom. Shared accommodation near Hackney Central stations. Book a viewing today."],
+    "Ensuite Double": ["Ensuite Double Room to Rent in Hackney, London", "Ensuite Double Room to Rent in Shared House, Hackney, London", "Ensuite double rooms to rent in Hackney, London with a private bathroom. Shared house near Hackney Central & Hackney Downs stations. Enquire today."],
+    Studio: ["Studio to Rent in Hackney, London", "Studio to Rent in Shared House, Hackney | Flatshare in UK", "Self-contained studios to rent in Hackney, London, with your own space and privacy. Close to Hackney Central stations. Enquire or book a viewing today."],
+  },
+  Camden: {
+    Single: ["Single Room to Rent in Camden, London", "Single Room to Rent in Flatshare, Camden | Near Camden Town", "Affordable single rooms to rent in Camden, London. Shared houses & flats near Camden Town stations, ideal for students & professionals. Enquire today."],
+    Double: ["Double Room to Rent in Camden, London", "Double Room to Rent in Shared Accommodation, Camden | Bills Included", "Spacious double rooms to rent in Camden, London. Shared accommodation near Camden Town stations, great for couples or solo renters. Enquire now."],
+    Ensuite: ["Ensuite Room to Rent in Camden, London", "Ensuite Room to Rent in Shared House, Camden | Near Camden Town", "Rent an ensuite room in Camden, London with your own private bathroom. Shared accommodation near Camden Town & Chalk Farm stations. Book a viewing today."],
+    "Ensuite Double": ["Ensuite Double Room to Rent in Camden, London", "Ensuite Double Room to Rent in Flatshare, Camden | Near Camden Town", "Ensuite double rooms to rent in Camden, London with a private bathroom. Shared accommodation near Camden Town & Chalk Farm stations. Enquire today."],
+    Studio: ["Studio to Rent in Camden, London", "Studio to Rent in Shared Accommodation, Camden | Flatshare in London", "Studio rooms to rent with bills included in Camden, London, with your own space and privacy. Close to Camden Town stations. Enquire or book a viewing today."],
+  },
+};
+
+// Returns { h1, title, description } for an area name or its postcode district
+// ("East Ham" or "E6") plus a room type, or null when there is no custom copy.
+export function getRoomTypeSeo(location, filter) {
+  if (!location || !filter) return null;
+  const area = Object.keys(roomTypeSeo).find((name) =>
+    areaSlug(name) === areaSlug(location) || postcodesForArea(name).includes(location.toUpperCase())
+  );
+  const copy = area && roomTypeSeo[area][filter];
+  if (!copy) return null;
+  const [h1, title, description] = copy;
+  return { h1, title, description };
 }

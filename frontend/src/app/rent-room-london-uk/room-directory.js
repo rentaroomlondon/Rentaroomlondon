@@ -338,8 +338,8 @@ export default function RoomDirectory({ initialLocation = "", initialCity = "", 
     ? "Rooms to Rent Across the UK"
     : selected ? (filterHeading[selected] || `Rooms to Rent in ${areaLabel}`) : `Rooms to Rent in ${areaLabel}`);
   const description = seoPage?.description || areaDescriptions[displayArea] || `Browse rooms to rent in ${areaLabel}, with nearby areas and transport connections. Compare availability, rent and room details.`;
-  const metaTitle = locationSeo?.title || `${roomTitleCase} | Rent a Room London`;
-  const metaDescription = seoPage?.description || locationSeo?.description || `${description} ${selected ? `Explore ${selected.toLowerCase()} rooms and current availability.` : `Compare monthly rent, availability and room details.`}`;
+  const metaTitle = seoPage?.metaTitle || locationSeo?.title || `${roomTitleCase} | Rent a Room London`;
+  const metaDescription = seoPage?.metaDescription || seoPage?.description || locationSeo?.description || `${description} ${selected ? `Explore ${selected.toLowerCase()} rooms and current availability.` : `Compare monthly rent, availability and room details.`}`;
   const rentPrices = areaRooms.map(priceOf).filter((price) => price > 0);
   const averageRent = rentPrices.length ? Math.round(rentPrices.reduce((sum, price) => sum + price, 0) / rentPrices.length) : 0;
   const lowestRent = rentPrices.length ? Math.min(...rentPrices) : 0;
