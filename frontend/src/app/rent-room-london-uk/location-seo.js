@@ -67,6 +67,27 @@ const roomTypeSeo = {
     "Ensuite Double": ["Ensuite Double Room to Rent in Camden, London", "Ensuite Double Room to Rent in Flatshare, Camden | Near Camden Town", "Ensuite double rooms to rent in Camden, London with a private bathroom. Shared accommodation near Camden Town & Chalk Farm stations. Enquire today."],
     Studio: ["Studio to Rent in Camden, London", "Studio to Rent in Shared Accommodation, Camden | Flatshare in London", "Studio rooms to rent with bills included in Camden, London, with your own space and privacy. Close to Camden Town stations. Enquire or book a viewing today."],
   },
+  Cricklewood: {
+    Single: ["Single Room to Rent in Shared House, Cricklewood, London", "Single Room to Rent in Shared House Cricklewood | Flatshare in UK", "Affordable single rooms to rent in Cricklewood, London. Shared houses & flats near Cricklewood stations, ideal for students & professionals. Enquire today."],
+    Double: ["Double Room to Rent in Flatshare, Cricklewood, London", "Double Room to Rent in Flatshare, Cricklewood | Shared House in UK", "Double rooms to rent in Cricklewood, London. Shared accommodation near Cricklewood stations, great for couples or solo renters. Enquire now."],
+    Ensuite: ["Ensuite Room to Rent in Shared Accommodation, Cricklewood, London", "Ensuite Room to Rent in Shared Accommodation, Cricklewood | Flatshare", "Rent an ensuite room in Cricklewood, London with your own private bathroom. Shared accommodation near Cricklewood stations. Book a viewing today."],
+    "Ensuite Double": ["Ensuite Double Room to Rent in Cricklewood, London", "Ensuite Double Room to Rent in Shared Accommodation, Cricklewood", "Ensuite double rooms to rent in Cricklewood, London with a private bathroom. Shared accommodation near Cricklewood & Brent Cross stations. Enquire today."],
+    Studio: ["Studio to Rent in Shared Accommodation Cricklewood, London", "Studio to Rent in Flatshare, Cricklewood | Shared Accommodation in UK", "Self-contained studios to rent in Cricklewood, London, with your own space and privacy. Close to Cricklewood stations. Enquire or book a viewing today."],
+  },
+  Harrow: {
+    Single: ["Single Room to Rent in Shared House, Harrow, London", "Single Room to Rent in Shared Accommodation, Harrow | Rooms at 800 pcm", "Affordable single rooms to rent in Harrow, London. Shared houses & flats near Harrow-on-the-Hill stations, ideal for students & professionals."],
+    Double: ["Double Room to Rent in Flatshare, Harrow, London", "Double Room to Rent in Flatshare, Harrow | Shared Accommodation, UK", "Double rooms to rent in Harrow, London. Shared accommodation near Harrow-on-the-Hill stations, great for couples or solo renters. Enquire now."],
+    Ensuite: ["Ensuite Room to Rent in Shared House, Harrow, London", "Ensuite Room to Rent in Shared House, Harrow, UK", "Rent an ensuite room in Harrow, London with your own private bathroom. Shared accommodation near Harrow-on-the-Hill stations. Book a viewing today."],
+    "Ensuite Double": ["Ensuite Double Room to Rent in Flatshare, Harrow, London", "Ensuite Double Room to Rent in Flatshare, Harrow, UK", "Ensuite double rooms to rent in Harrow, London with a private bathroom. Shared accommodation near Harrow-on-the-Hill stations. Enquire today."],
+    Studio: ["Studio to Rent in Shared Accommodation, Harrow, London", "Studio to Rent in Harrow | Near Harrow-on-the-Hill", "Studio rooms to rent in Harrow, London, with your own space and privacy. Close to Harrow-on-the-Hill stations. Enquire or book a viewing today."],
+  },
+  Hendon: {
+    Single: ["Single Room to Rent in Shared House, Hendon, London", "Single Room to Rent in Hendon | Near Hendon Central", "Affordable single rooms to rent in Hendon, London. Shared houses & flats near Hendon Central stations, ideal for students & professionals. Enquire today."],
+    Double: ["Double Room to Rent in Flatshare, Hendon, London", "Double Room to Rent in Hendon | Near Hendon Central", "Spacious double rooms to rent in Hendon, London. Shared accommodation near Hendon Central stations, great for couples or solo renters. Enquire now."],
+    Ensuite: ["Ensuite Room to Rent in Shared Accommodation, Hendon, London", "Ensuite Room to Rent in Hendon | Near Hendon Central", "Rent an ensuite room in Hendon, London with your own private bathroom. Shared accommodation near Hendon Central & Colindale stations. Book a viewing today."],
+    "Ensuite Double": ["Ensuite Double Room to Rent in Flatshare, Hendon, London", "Ensuite Double Room to Rent in Hendon | Near Hendon Central", "Ensuite double rooms to rent in Hendon, London with a private bathroom. Shared accommodation near Hendon Central & Colindale stations. Enquire today."],
+    Studio: ["Studio to Rent in Shared Accommodation, Hendon, London", "Studio to Rent in Hendon | Near Hendon Central", "Self-contained studios to rent in Hendon, London, with your own space and privacy. Close to Hendon Central stations. Enquire or book a viewing today."],
+  },
 };
 
 // Returns { h1, title, description } for an area name or its postcode district
